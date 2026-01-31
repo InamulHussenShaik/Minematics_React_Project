@@ -1,199 +1,88 @@
-# 📑 Draggable Slides - React Flow Canvas
+Draggable Slides – React Flow Canvas
 
-A modern React application that demonstrates **draggable slides** using [React Flow](https://reactflow.dev/). This project showcases the power of React Flow for building interactive, node-based UIs where slides can be freely positioned anywhere on the canvas.
+Overview
+This project is a simple React application built using React Flow. It demonstrates draggable slides represented as nodes on a canvas. Users can freely move and select slides. The project focuses on React fundamentals, React Flow usage, and clean UI design.
 
-![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![React Flow](https://img.shields.io/badge/React%20Flow-12-FF6B6B?style=for-the-badge)
-![Vite](https://img.shields.io/badge/Vite-Latest-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+Features
+• Slides are implemented as React Flow nodes
+• Slides can be dragged and positioned anywhere
+• Slides are selectable and highlighted when selected
+• Canvas supports pan and zoom
+• MiniMap for quick navigation
+• Clean and simple dark-themed UI
+• Responsive layout
 
----
+Getting Started
 
-## ✨ Features
+Prerequisites
+• Node.js (version 18 or higher)
+• npm
 
-- **Draggable Slides**: Each slide is implemented as a React Flow node that can be dragged and positioned freely
-- **Selection System**: Click any slide to select it with distinct visual styling
-- **Pan & Zoom**: Navigate the canvas using mouse wheel to zoom and drag to pan
-- **Grid Snapping**: Slides snap to a grid for precise alignment
-- **MiniMap**: Quick overview navigation of all slides
-- **Responsive Design**: Works seamlessly on different screen sizes
-- **Modern UI**: Dark theme with smooth animations and gradient accents
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure you have the following installed:
-- [Node.js](https://nodejs.org/) (version 18 or higher recommended)
-- [npm](https://www.npmjs.com/) (comes with Node.js)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
+Installation and Run
+1. Clone the repository
    git clone https://github.com/your-username/Minematics_React_Project.git
    cd Minematics_React_Project
-   ```
 
-2. **Install dependencies**
-   ```bash
+2. Install dependencies
    npm install
-   ```
 
-3. **Start the development server**
-   ```bash
+3. Start the development server
    npm run dev
-   ```
 
-4. **Open in browser**
-   
-   The application will be available at `http://localhost:5173`
+4. Open the application
+   http://localhost:5173
 
----
+How to Use
+• Click a slide to select it
+• Drag a slide to move it
+• Drag empty canvas to pan
+• Use mouse scroll to zoom
+• Use control buttons for zoom and fit view
+• Use MiniMap for navigation
 
-## 📖 Usage
-
-### Interactions
-
-| Action | How To |
-|--------|--------|
-| **Select a slide** | Click on any slide |
-| **Move a slide** | Click and drag the slide |
-| **Pan the canvas** | Click and drag on the background |
-| **Zoom** | Use mouse scroll wheel |
-| **Zoom controls** | Use the control buttons (bottom-left) |
-| **Navigate quickly** | Use the MiniMap (bottom-right) |
-
-### Canvas Controls
-
-- **Zoom In/Out**: Lower-left corner buttons
-- **Fit View**: Reset view to show all slides
-- **MiniMap**: Bottom-right corner for quick navigation
-
----
-
-## 🏗️ Project Structure
-
-```
+Project Structure
 Minematics_React_Project/
-├── src/
-│   ├── components/
-│   │   └── SlideNode.tsx       # Custom slide node component
-│   ├── data/
-│   │   └── initialSlides.ts    # Initial slides data
-│   ├── types/
-│   │   └── slideTypes.ts       # TypeScript type definitions
-│   ├── App.tsx                 # Main application component
-│   ├── App.css                 # Application styles
-│   ├── main.tsx                # Application entry point
-│   └── index.css               # Global styles
-├── public/
-│   └── vite.svg                # Favicon
-├── index.html                  # HTML template
-├── package.json                # Dependencies and scripts
-├── tsconfig.json               # TypeScript configuration
-├── vite.config.ts              # Vite configuration
-└── README.md                   # Project documentation
-```
+src/
+components/SlideNode.tsx – Slide component
+data/initialSlides.ts – Initial slide data
+types/slideTypes.ts – Type definitions
+App.tsx – Main application
+App.css – Styles
+main.tsx – Entry point
+index.css – Global styles
 
----
+Main Components
 
-## 🧩 Core Components
+SlideNode
+Represents a single slide with title and content. Shows visual highlight when selected. Implemented as a custom React Flow node.
 
-### SlideNode (`src/components/SlideNode.tsx`)
+App
+Sets up the React Flow canvas, manages slide state, and includes background, controls, and MiniMap.
 
-Custom React Flow node representing a slide with:
-- Slide number badge
-- Title heading
-- Content text
-- Visual selection state
-- Connection handles
+Technologies Used
+• React 18
+• TypeScript
+• React Flow
+• Vite
+• CSS
 
-### App (`src/App.tsx`)
+Available Scripts
+npm run dev – Start development server
+npm run build – Build for production
+npm run preview – Preview production build
+npm run lint – Run lint checks
 
-Main application component featuring:
-- React Flow canvas setup
-- Node state management
-- Background, Controls, and MiniMap integration
-- Instructional footer
+Concepts Covered
+• React Flow node creation
+• Drag and drop behavior
+• Canvas pan and zoom
+• React component structure
+• State management using hooks
+• Clean UI design
 
----
+Notes
+Nodes are standalone slides without connections, as per assignment requirements. The focus is on dragging, selecting, and positioning slides.
 
-## 🛠️ Technologies Used
+Author
+Minematics
 
-| Technology | Purpose |
-|------------|---------|
-| **React 18** | UI library |
-| **TypeScript** | Type-safe development |
-| **React Flow** | Interactive node-based canvas |
-| **Vite** | Fast development and build tool |
-| **CSS3** | Styling with custom properties |
-
----
-
-## 📜 Available Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run ESLint for code quality |
-
----
-
-## 📚 Key Concepts Demonstrated
-
-### React Flow Basics
-- Custom node types with `nodeTypes` configuration
-- Node state management with `useNodesState` hook
-- Canvas configuration (zoom, pan, grid snapping)
-
-### React Patterns
-- Memoization with `useMemo` for performance
-- Callback optimization with `useCallback`
-- TypeScript for type safety
-
-### UI/UX Design
-- Dark theme with CSS custom properties
-- Smooth transitions and animations
-- Visual feedback for interactions
-- Responsive layout
-
----
-
-## 🔗 References
-
-- [React Flow Documentation](https://reactflow.dev/)
-- [React Flow Tutorials](https://reactflow.dev/learn)
-- [Slide Shows Tutorial](https://reactflow.dev/learn/tutorials/slide-shows-with-react-flow)
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## 👤 Author
-
-**Minematics**
-
-- GitHub: [@your-username](https://github.com/your-username)
-
----
-
-## 🙏 Acknowledgments
-
-- [React Flow](https://reactflow.dev/) for the excellent node-based UI library
-- [Vite](https://vitejs.dev/) for the lightning-fast development experience
-- The React community for continuous inspiration
-
----
-
-<p align="center">
-  Made with ❤️ using React Flow
-</p>
