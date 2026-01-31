@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import {
   ReactFlow,
   Background,
@@ -7,7 +7,6 @@ import {
   useNodesState,
   type NodeTypes,
   BackgroundVariant,
-  type Node,
 } from '@xyflow/react';
 import SlideNodeComponent from './components/SlideNode';
 import { initialSlides } from './data/initialSlides';
@@ -23,7 +22,8 @@ function App() {
   );
 
   // Initialize nodes with the initial slides data
-  const [nodes, , onNodesChange] = useNodesState(initialSlides as Node[]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [nodes, , onNodesChange] = useNodesState(initialSlides as any);
 
   return (
     <div className="app">
