@@ -1,0 +1,414 @@
+/* ========================================
+   DRAGGABLE SLIDES - MAIN APPLICATION STYLES
+   ======================================== */
+
+/* CSS Variables for consistent theming */
+:root {
+  /* Primary Colors */
+  --color-primary: #6366f1;
+  --color-primary-light: #818cf8;
+  --color-primary-dark: #4f46e5;
+  
+  /* Background Colors */
+  --color-bg-dark: #0f0f1a;
+  --color-bg-card: #1e1e2e;
+  --color-bg-card-hover: #2a2a3e;
+  
+  /* Text Colors */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  
+  /* Accent Colors */
+  --color-accent-green: #22c55e;
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #a855f7;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #6366f1, #a855f7);
+  --gradient-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ========================================
+   APP LAYOUT
+   ======================================== */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-bg-dark);
+}
+
+/* Header Styles */
+.app__header {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: linear-gradient(180deg, rgba(30, 30, 46, 0.95), rgba(15, 15, 26, 0.9));
+  border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.app__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.app__title-icon {
+  font-size: 1.75rem;
+  -webkit-text-fill-color: initial;
+}
+
+.app__subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+/* Canvas Area */
+.app__canvas {
+  flex: 1;
+  position: relative;
+}
+
+/* React Flow Controls Override */
+.app__controls {
+  background: var(--color-bg-card) !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  overflow: hidden;
+}
+
+.app__controls button {
+  background: var(--color-bg-card) !important;
+  border-color: rgba(99, 102, 241, 0.2) !important;
+  color: var(--color-text-primary) !important;
+  transition: var(--transition-fast);
+}
+
+.app__controls button:hover {
+  background: var(--color-bg-card-hover) !important;
+  color: var(--color-primary-light) !important;
+}
+
+.app__controls button svg {
+  fill: currentColor !important;
+}
+
+/* MiniMap Override */
+.app__minimap {
+  background: var(--color-bg-card) !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Footer with Instructions */
+.app__footer {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: linear-gradient(0deg, rgba(30, 30, 46, 0.95), rgba(15, 15, 26, 0.9));
+  border-top: 1px solid rgba(99, 102, 241, 0.2);
+  z-index: 100;
+}
+
+.app__instructions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.app__instruction {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.app__instruction kbd {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--color-primary-light);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ========================================
+   SLIDE NODE COMPONENT STYLES
+   ======================================== */
+
+.slide-node {
+  background: var(--color-bg-card);
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  cursor: grab;
+  transition: all var(--transition-normal);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-node:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.slide-node:active {
+  cursor: grabbing;
+}
+
+/* Selected State */
+.slide-node--selected {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(99, 102, 241, 0.4);
+  transform: scale(1.02);
+}
+
+.slide-node--selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+}
+
+/* Slide Header */
+.slide-node__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.1));
+  border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.slide-node__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.slide-node__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+/* Slide Content */
+.slide-node__content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-node__content p {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Handle Styles */
+.slide-node__handle {
+  width: 12px !important;
+  height: 12px !important;
+  background: var(--color-bg-card) !important;
+  border: 2px solid var(--color-primary) !important;
+  transition: var(--transition-fast);
+}
+
+.slide-node__handle:hover {
+  background: var(--color-primary) !important;
+  transform: scale(1.2);
+}
+
+/* ========================================
+   REACT FLOW OVERRIDES
+   ======================================== */
+
+.react-flow__node {
+  cursor: grab;
+}
+
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__node.selected {
+  z-index: 10 !important;
+}
+
+.react-flow__background {
+  background-color: var(--color-bg-dark) !important;
+}
+
+.react-flow__edge-path {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.react-flow__attribution {
+  background: rgba(30, 30, 46, 0.8) !important;
+  color: var(--color-text-muted) !important;
+}
+
+.react-flow__attribution a {
+  color: var(--color-primary-light) !important;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.slide-node {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* ========================================
+   RESPONSIVE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+  .app__header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .app__title {
+    font-size: 1.25rem;
+  }
+
+  .app__subtitle {
+    font-size: 0.75rem;
+  }
+
+  .app__footer {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .app__instructions {
+    gap: var(--spacing-md);
+  }
+
+  .app__instruction {
+    font-size: 0.75rem;
+  }
+
+  .app__instruction kbd {
+    font-size: 0.625rem;
+    padding: 2px 6px;
+  }
+}
+
+/* ========================================
+   SCROLLBAR STYLES
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-card);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bg-card-hover);
+}
